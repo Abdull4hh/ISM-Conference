@@ -11,6 +11,10 @@
       var on=b.getAttribute('data-lang-btn')===lang;
       b.classList[on?'add':'remove']('lbtn-on');
     });
+    /* <option> cannot hold spans, so its two texts sit in data-ar and data-en */
+    [].forEach.call(document.querySelectorAll('option[data-ar]'),function(o){
+      o.textContent=o.getAttribute('data-'+lang);
+    });
     try{localStorage.setItem(K,lang);}catch(e){}
   };
   function init(){
